@@ -17,4 +17,6 @@
 ## 端点观测
 `sh lab/endpoint.sh steady` 和 `sh lab/endpoint.sh backpressure` 启动独立端点，生成 `out/endpoint.vcd`。装置输入由台架发生器提供。
 
+目标板余量为 14 个 SB_RAM40_4K 与 4800 个 SB_LUT4。Yosys 的 iCE40 映射以实际使用的格子计，模型的临时数据不计入这项板上合同。
+
 扩展控制位与同名的 `*-control.csv` 使用相同的拍号。位 10 为消费者 0 窗口参考。位 11 为消费者 1 窗口参考。
