@@ -20,3 +20,6 @@
 目标板余量为 14 个 SB_RAM40_4K 与 4800 个 SB_LUT4。Yosys 的 iCE40 映射以实际使用的格子计，模型的临时数据不计入这项板上合同。
 
 扩展控制位与同名的 `*-control.csv` 使用相同的拍号。位 10 为消费者 0 窗口参考。位 11 为消费者 1 窗口参考。
+
+## 容器入口
+在项目目录运行 `docker build -t verilog-lab .`。镜像包含固定版本的两项 Verilog 工具。`docker run --rm --network none verilog-lab` 执行默认综合，`docker run --rm --network none verilog-lab sh lab/bench.sh sim full` 回放采样。构建镜像后，默认入口执行采样探针综合。仿真时把默认入口替换为说明中的回放命令。
